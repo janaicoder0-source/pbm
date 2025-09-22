@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Parlons bien, parlons mal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="./images/logo.png" alt="logo" onerror="this.style.display='none'"></div>
+
+    <nav>
+      <div class="nav-profile" id="nav-profile" aria-hidden="true">
+        <img id="nav-profile-pic" src="./images/avatar-placeholder.png" alt="photo de profil" />
+        <div class="nav-profile-meta">
+          <strong id="nav-profile-name">Invité</strong>
+          <button id="change-photo-btn" type="button">Changer la photo</button>
+          <input id="change-photo-input" type="file" accept="image/*" class="hidden" />
+        </div>
+        <div id="profile-menu" class="profile-menu hidden">
+          <button id="logout-btn">
+            Se déconnecter
+          </button>
+        </div>
+      </div>
+
+      <button class="close" id="btn-closer" aria-label="Fermer le menu">✕</button>
+
+      <ul>
+        <li><a href="#" id="apropos-link">Apropo</a></li>
+        <li><a href="#" id="sg-link">Service Général</a></li>
+        <li><a href="#" id="mb-link">Membres </a></li>
+        <li><a href="#" id="am-link">Amis</a></li>
+        <li><a href="#" id="st-link">Paramettres</a></li>
+        <li><a href="#" id="nav-poster-link">Poster</a></li>
+
+      </ul>
+
+    </nav>
+
+    <div class="header-right">
+      <div id="notif-wrapper" class="notif-wrapper" aria-live="polite">
+        <button id="notif-btn" class="notif-btn" aria-label="Notifications">🔔 <span id="notif-badge" class="notif-badge hidden">0</span></button>
+        <div id="notif-panel" class="notif-panel hidden" role="region" aria-label="Liste des notifications">
+          <div class="notif-panel-header">
+            <strong>Notifications</strong>
+            <button id="notif-clear" title="Marquer lu">Marquer lu</button>
+          </div>
+          <ul id="notif-list" class="notif-list"></ul>
+          <div id="notif-empty" class="notif-empty">Aucune notification</div>
+        </div>
+      </div>
+
+      <button class="menu" id="btn-menu" aria-label="Ouvrir le menu"><img src="./images/bar.png" alt="menu" onerror="this.style.display='none'"/></button>
+    </div>
+  </header>
+
+  <div id="nav-overlay" class="nav-overlay" aria-hidden="true"></div>
+
+  <!-- Apropos panel -->
+  <div id="apropos-panel" class="notif-panel hidden" role="region" aria-label="À propos">
+    <div class="notif-panel-header">
+      <strong>À propos</strong>
+      <button id="apropos-close" class="notif-clear" title="Fermer">✕</button>
+    </div>
+    <div class="notif-empty">
+      <p>Bienvenue — cette application est créée pour la jeunesse congolaise (au pays et en exil) pour discuter librement du bien et du mal.</p>
+      <p>Nous respectons l'article 23 de la Constitution (liberté d'expression).</p>
+      <p>Créé par l'équipe Yotame Service.</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- AUTH MODAL -->
+    <div id="auth-modal" class="auth-modal" role="dialog" aria-modal="true">
+      <div class="auth-box">
+        <h2 id="auth-title">Connecte-toi ou Crée un compte</h2>
+        <div class="auth-tabs">
+          <button type="button" id="tab-login" class="tab active">Connexion</button>
+          <button type="button" id="tab-signup" class="tab">Inscription</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <label>Email<input type="email" id="login-email" required /></label>
+          <label>Mot de passe<input type="password" id="login-password" required /></label>
+          <button type="submit">Se connecter</button>
+        </form>
+
+        <form id="signup-form" class="auth-form hidden" enctype="multipart/form-data" name="signupForm">
+          <label>Photo de profil<input type="file" id="signup-photo" name="photo" accept="image/*" /></label>
+          <label>Nom<input type="text" id="signup-name" name="name" required /></label>
+          <label>Email<input type="email" id="signup-email" name="email" required /></label>
+          <label>Mot de passe<input type="password" id="signup-password" name="password" required /></label>
+          <button type="submit" id="signup-submit">Créer un compte</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- APP MAIN -->
+    <section id="app" class="app hidden" aria-live="polite">
+      <div class="post-box hidden" id="post-box" aria-hidden="true">
+        <form id="create-post-form">
+          <textarea id="post-text" placeholder="Quoi de neuf ?" rows="4" required></textarea>
+          <div class="compose-controls">
+            <label class="file-label">+ média<input type="file" id="post-file" accept="image/*,video/*"></label>
+            <button id="post-btn" type="submit">Poster</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="posts-list" class="posts-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
